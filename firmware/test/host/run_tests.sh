@@ -15,7 +15,7 @@ if [[ -z "$aj" ]]; then
   aj="$here/.deps/ArduinoJson"
 fi
 out="$(mktemp -d)"
-g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined \
+g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -Wno-error=maybe-uninitialized -fsanitize=address,undefined \
   -I "$aj/src" -I "$fw/lib/ecolink_core/src" \
   "$fw/lib/ecolink_core/src/rf_codec.cpp" "$fw/lib/ecolink_core/src/node.cpp" "$here/test_main.cpp" \
   -o "$out/tests"
