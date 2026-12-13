@@ -1,0 +1,19 @@
+[project]
+name = "ecolink-cloud"
+version = "0.2.0"
+description = "EcoLink cloud ingestion: phone uploads via AWS IoT Core -> Lambda -> MySQL"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7,<3",
+    "pymysql[rsa]>=1.1,<2",   # rsa: cryptography, needed for MySQL 8 default sign-in
+]
+
+[project.optional-dependencies]
+local = ["paho-mqtt>=2.1,<3", "boto3>=1.34"]   # local runner and phone simulator
+test = ["paho-mqtt>=2.1,<3", "boto3>=1.34", "pytest>=8"]
+
+[tool.setuptools]
+packages = ["ecolink_cloud"]
+
+[tool.pytest.ini_options]
+pythonpath = ["tests", "."]

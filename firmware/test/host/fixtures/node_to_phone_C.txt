@@ -1,0 +1,29 @@
+EcoLink node ECO-C00001 firmware 0.1.0, RF address ECO-C00001
+{"protocol_version":1,"type":"HELLO","message_id":"636b136b-874d-4f88-82be-1dcaee125ccd","source_id":"ECO-C00001","destination_id":"BROADCAST","sequence_number":1,"hop_limit":0,"created_at":"1970-01-01T00:00:00.000Z","payload":{"name":"EcoLink node","role":"gateway","firmware":"0.1.0"}}
+{"protocol_version":1,"type":"STATUS","message_id":"bcb27dff-a718-4fac-98bc-ff8521240cca","source_id":"ECO-C00001","destination_id":"BROADCAST","sequence_number":2,"hop_limit":0,"created_at":"1970-01-01T00:00:00.000Z","payload":{"name":"EcoLink node","role":"gateway","online":true}}
+EVT phone ECO-4D5E6F attached; RF address is now ECO-4D5E6F
+{"protocol_version":1,"type":"HELLO","message_id":"0e5ad2cc-cbe0-4648-8deb-6df24995e50e","source_id":"ECO-C00001","destination_id":"ECO-4D5E6F","sequence_number":3,"hop_limit":0,"created_at":"2025-12-13T07:06:40.000Z","payload":{"name":"EcoLink node","role":"gateway","firmware":"0.1.0"}}
+{"protocol_version":1,"type":"STATUS","message_id":"0624995b-af5a-4b1b-ae62-30b3dd2d48aa","source_id":"ECO-C00001","destination_id":"ECO-4D5E6F","sequence_number":4,"hop_limit":0,"created_at":"2025-12-13T07:06:40.000Z","payload":{"name":"EcoLink node","role":"gateway","online":true}}
+EVT 1910000 RX TEXT src=ECO-1A2B3C dst=ECO-4D5E6F last=ECO-B00001 id=3f9c2b7e-1d2a-4c3b-9e8f-0a1b2c3d4e5f att=0 hop=3/4 len=53 rssi=-90 snr=7.5 hops=2
+{"protocol_version":1,"type":"TEXT","message_id":"3f9c2b7e-1d2a-4c3b-9e8f-0a1b2c3d4e5f","source_id":"ECO-1A2B3C","destination_id":"ECO-4D5E6F","sequence_number":5,"hop_limit":3,"created_at":"2025-12-13T07:06:40.000Z","payload":{"text":"Reached the camp"}}
+EVT 2145000 TX ACK src=ECO-4D5E6F dst=ECO-1A2B3C last=ECO-4D5E6F id=6d32ff40-15c3-43a3-9ff9-bf8c9c243982 att=0 hop=4/4 len=49 toa=329
+EVT 3230000 RX ACK src=ECO-4D5E6F dst=ECO-1A2B3C last=ECO-B00001 id=6d32ff40-15c3-43a3-9ff9-bf8c9c243982 att=0 hop=3/4 len=49 rssi=-90 snr=7.5 hops=2
+EVT 8035000 RX BEACON src=ECO-B00001 dst=BROADCAST last=ECO-B00001 id=fd0b4bf6-b0e9-4a79-bd86-f9db0b883863 att=0 hop=0/0 len=34 rssi=-90 snr=7.5 hops=1
+{"protocol_version":1,"type":"STATUS","message_id":"bddac698-a531-4700-bd9a-e3e8b1c47e0a","source_id":"ECO-B00001","destination_id":"ECO-4D5E6F","sequence_number":7,"hop_limit":0,"created_at":"2025-12-13T07:06:47.035Z","payload":{"role":"relay","online":true,"rssi":-90}}
+EVT 11855000 TX BEACON src=ECO-4D5E6F dst=BROADCAST last=ECO-4D5E6F id=95e9c70f-bed9-482f-93d0-f3de8913039f att=0 hop=0/0 len=34 toa=247
+{"protocol_version":1,"type":"ACK","message_id":"446d32c7-9dd1-4586-ae22-9dea17ba492e","source_id":"ECO-C00001","destination_id":"ECO-4D5E6F","sequence_number":9,"hop_limit":0,"created_at":"2025-12-13T07:08:20.000Z","payload":{"ack_for":"9b2d7c41-5e3a-4f8b-a1c6-2d4e6f8a0b1c","stage":"gateway"}}
+EVT 21005000 TX SOS src=ECO-4D5E6F dst=BROADCAST last=ECO-4D5E6F id=9b2d7c41-5e3a-4f8b-a1c6-2d4e6f8a0b1c att=0 hop=4/4 len=47 toa=308
+EVT 22025000 RX ACK src=ECO-B00001 dst=ECO-4D5E6F last=ECO-B00001 id=bbb03bd9-b267-45ef-b628-d24dc26bd815 att=0 hop=4/4 len=49 rssi=-90 snr=7.5 hops=1
+{"protocol_version":1,"type":"ACK","message_id":"fe7dd922-e3fc-4c7c-9782-8d12033fb5b5","source_id":"ECO-C00001","destination_id":"ECO-4D5E6F","sequence_number":10,"hop_limit":0,"created_at":"2025-12-13T07:08:21.025Z","payload":{"ack_for":"9b2d7c41-5e3a-4f8b-a1c6-2d4e6f8a0b1c","stage":"propagated","nodes_reached":1}}
+EVT 22235000 RX SOS src=ECO-4D5E6F dst=BROADCAST last=ECO-B00001 id=9b2d7c41-5e3a-4f8b-a1c6-2d4e6f8a0b1c att=0 hop=3/4 len=47 rssi=-90 snr=7.5 hops=2
+EVT 23940000 RX ACK src=ECO-1A2B3C dst=ECO-4D5E6F last=ECO-B00001 id=25a4cf54-1eff-4621-8ad5-eefdc75cca1a att=0 hop=3/4 len=49 rssi=-90 snr=7.5 hops=2
+{"protocol_version":1,"type":"ACK","message_id":"e3c16657-a60e-42e7-a81e-e785df81c8cf","source_id":"ECO-C00001","destination_id":"ECO-4D5E6F","sequence_number":11,"hop_limit":0,"created_at":"2025-12-13T07:08:22.940Z","payload":{"ack_for":"9b2d7c41-5e3a-4f8b-a1c6-2d4e6f8a0b1c","stage":"propagated","nodes_reached":2}}
+EVT 26005000 TX SOS src=ECO-4D5E6F dst=BROADCAST last=ECO-4D5E6F id=9b2d7c41-5e3a-4f8b-a1c6-2d4e6f8a0b1c att=1 hop=4/4 len=47 toa=308
+EVT 27060000 RX SOS src=ECO-4D5E6F dst=BROADCAST last=ECO-B00001 id=9b2d7c41-5e3a-4f8b-a1c6-2d4e6f8a0b1c att=1 hop=3/4 len=47 rssi=-90 snr=7.5 hops=2
+EVT 31005000 TX SOS src=ECO-4D5E6F dst=BROADCAST last=ECO-4D5E6F id=9b2d7c41-5e3a-4f8b-a1c6-2d4e6f8a0b1c att=2 hop=4/4 len=47 toa=308
+EVT 32145000 RX SOS src=ECO-4D5E6F dst=BROADCAST last=ECO-B00001 id=9b2d7c41-5e3a-4f8b-a1c6-2d4e6f8a0b1c att=2 hop=3/4 len=47 rssi=-90 snr=7.5 hops=2
+EVT 36005000 TX SOS src=ECO-4D5E6F dst=BROADCAST last=ECO-4D5E6F id=9b2d7c41-5e3a-4f8b-a1c6-2d4e6f8a0b1c att=3 hop=4/4 len=47 toa=308
+EVT 36880000 RX SOS src=ECO-4D5E6F dst=BROADCAST last=ECO-B00001 id=9b2d7c41-5e3a-4f8b-a1c6-2d4e6f8a0b1c att=3 hop=3/4 len=47 rssi=-90 snr=7.5 hops=2
+EVT 74880000 RX BEACON src=ECO-B00001 dst=BROADCAST last=ECO-B00001 id=eb8eda47-ddbb-4d09-8f66-77cd0dd2e4e1 att=0 hop=0/0 len=34 rssi=-90 snr=7.5 hops=1
+{"protocol_version":1,"type":"STATUS","message_id":"bb968f7c-55f4-49b5-a228-6a34f8afdbf7","source_id":"ECO-B00001","destination_id":"ECO-4D5E6F","sequence_number":12,"hop_limit":0,"created_at":"2025-12-13T07:09:13.880Z","payload":{"role":"relay","online":true,"rssi":-90}}
+EVT 75445000 TX BEACON src=ECO-4D5E6F dst=BROADCAST last=ECO-4D5E6F id=bb0d7904-02ee-4d33-88e0-181cd7e70686 att=0 hop=0/0 len=34 toa=247

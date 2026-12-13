@@ -1,0 +1,8 @@
+{
+  "app": "python3 app.py",
+  "context": {
+    "host_instance_type": "t4g.small",
+    "budget_email": "",
+    "monthly_budget_usd": 10
+  }
+}

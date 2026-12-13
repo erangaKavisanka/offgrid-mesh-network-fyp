@@ -1,0 +1,69 @@
+# Re-runs every cloud test on each push: the contract, the ingest Lambda against real
+# MySQL 8.4 and Mosquitto, the protocol reference, and the AWS CDK templates (no AWS account used).
+name: cloud
+
+on:
+  push:
+    paths: ["cloud/**", "tools/**", ".github/workflows/cloud.yml"]
+  pull_request:
+    paths: ["cloud/**", "tools/**", ".github/workflows/cloud.yml"]
+  workflow_dispatch:
+
+jobs:
+  lambda:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-password
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -pci-only-password --silent"
+          --health-interval 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Mosquitto
+        run: >
+          docker run -d --name mosquitto -p 1883:1883
+          -v "$PWD/cloud/docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro"
+          eclipse-mosquitto:2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -e "cloud/lambda[test]"
+      - name: Protocol reference tests
+        working-directory: tools/protocol_ref
+        run: python -m unittest -v
+      - name: Cloud tests (MySQL 8.4 + Mosquitto)
+        working-directory: cloud/lambda
+        env:
+          ECOLINK_TEST_DB: 127.0.0.1:3306:root:ci-only-password
+          ECOLINK_TEST_MQTT: 127.0.0.1:1883
+        run: pytest -v
+
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: |
+          pip install -r cloud/infra/requirements.txt cfn-lint
+          npm install -g aws-cdk
+      - name: Template tests
+        working-directory: cloud/infra
+        run: pytest -v tests
+      - name: Synthesise with real Lambda bundling, then lint
+        working-directory: cloud/infra
+        env:
+          CDK_DISABLE_CLI_TELEMETRY: "true"
+        run: |
+          cdk synth --quiet
+          cfn-lint cdk.out/EcoLinkCloud.template.json --ignore-checks W3005

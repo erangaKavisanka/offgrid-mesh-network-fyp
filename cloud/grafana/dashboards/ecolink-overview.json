@@ -1,0 +1,535 @@
+{
+  "uid": "ecolink-overview",
+  "title": "EcoLink overview",
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 3,
+  "editable": false,
+  "refresh": "30s",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "tags": [
+    "ecolink"
+  ],
+  "description": "Events synchronised from EcoLink phones. Simulated SOS events and message text are not shown.",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Active SOS alerts",
+      "type": "stat",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COUNT(*) AS value FROM active_sos"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Messages synced",
+      "type": "stat",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COUNT(*) AS value FROM messages WHERE $__timeFilter(first_received_at)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Duplicate uploads",
+      "type": "stat",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COUNT(*) AS value FROM sync_receipts WHERE result IN ('duplicate', 'unchanged') AND $__timeFilter(received_at)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Rejected uploads",
+      "type": "stat",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COUNT(*) AS value FROM rejected_uploads WHERE $__timeFilter(received_at)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Active SOS alerts (real only, not resolved or cancelled)",
+      "type": "table",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT id, source, status, created_at, first_received_at, lat, lon, accuracy_m, first_reported_by\nFROM active_sos ORDER BY created_at DESC"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Last known position per node",
+      "type": "geomap",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT node, lat AS latitude, lon AS longitude, kind, at FROM latest_positions"
+        }
+      ],
+      "options": {
+        "view": {
+          "id": "fit",
+          "lat": 7.8,
+          "lon": 80.7,
+          "zoom": 7
+        },
+        "basemap": {
+          "type": "default",
+          "name": "Basemap"
+        },
+        "layers": [
+          {
+            "type": "markers",
+            "name": "Nodes",
+            "location": {
+              "mode": "coords",
+              "latitude": "latitude",
+              "longitude": "longitude"
+            },
+            "config": {
+              "showLegend": false,
+              "style": {
+                "size": {
+                  "fixed": 6
+                },
+                "color": {
+                  "fixed": "blue"
+                },
+                "text": {
+                  "field": "node",
+                  "mode": "field"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "title": "Uploads received per 5 minutes, by type",
+      "type": "timeseries",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(received_at, '5m'), entity AS metric, COUNT(*) AS value\nFROM sync_receipts WHERE $__timeFilter(received_at)\nGROUP BY 1, 2 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Sync delay: queued on phone -> stored in cloud (s)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT received_at AS time, sync_delay_s AS `sync delay`\nFROM sync_metrics\nWHERE $__timeFilter(received_at) AND result IN ('stored', 'updated')\nORDER BY received_at"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "points",
+            "pointSize": 4
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 9,
+      "title": "Activity per node",
+      "type": "table",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT node_id AS phone, COUNT(*) AS uploads, SUM(entity = 'message') AS messages,\n       SUM(entity = 'sosEvent') AS sos_uploads, MAX(received_at) AS last_upload\nFROM sync_receipts WHERE $__timeFilter(received_at)\nGROUP BY node_id ORDER BY last_upload DESC"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "SOS reach: phones that carried each SOS to the cloud",
+      "type": "table",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 20,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT id, source, reporting_phones, first_received_at FROM sos_reach\nWHERE simulated = FALSE ORDER BY first_received_at DESC LIMIT 50"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Nodes: latest reported status",
+      "type": "table",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT node_id AS node, name, role, status, battery, rssi, last_seen_at, reported_by\nFROM node_status WHERE simulated = FALSE ORDER BY last_seen_at DESC"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Messages: delivery status (sender's view)",
+      "type": "piechart",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 27,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COALESCE(status, 'received only') AS metric, COUNT(*) AS value\nFROM messages WHERE $__timeFilter(first_received_at) GROUP BY 1"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Rejected uploads",
+      "type": "table",
+      "datasource": {
+        "type": "mysql",
+        "uid": "ecolink-mysql"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 24,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "ecolink-mysql"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT received_at, client_id, reason FROM rejected_uploads\nWHERE $__timeFilter(received_at) ORDER BY received_at DESC LIMIT 50"
+        }
+      ]
+    }
+  ]
+}

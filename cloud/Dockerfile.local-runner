@@ -1,0 +1,8 @@
+# Local stand-in for the AWS IoT rule + Lambdas (docker compose profile "local").
+FROM python:3.13-slim
+WORKDIR /app
+COPY lambda/pyproject.toml ./
+COPY lambda/ecolink_cloud ./ecolink_cloud
+RUN pip install --no-cache-dir ".[local]"
+USER nobody
+CMD ["python", "-m", "ecolink_cloud.local_runner"]

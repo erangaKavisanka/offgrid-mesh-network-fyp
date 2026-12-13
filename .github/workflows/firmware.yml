@@ -1,0 +1,34 @@
+# Firmware checks that need no ESP32: the node core's host tests (codec, USB protocol as the app
+# speaks it, multi-node flooding on a simulated radio), the radio layer against RadioLib 8.0.0,
+# and a full PlatformIO build for every board environment.
+name: firmware
+
+on:
+  push:
+    paths: ["firmware/**", "tools/protocol_ref/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", "tools/protocol_ref/**", ".github/workflows/firmware.yml"]
+  workflow_dispatch:
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Node core tests (ASan + UBSan)
+        run: firmware/test/host/run_tests.sh
+      - name: Radio layer matches RadioLib 8.0.0
+        run: firmware/test/radio_api/check.sh
+
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        env: [c3_native_usb_sx1278, c3_uart_bridge_sx1278, c3_native_usb_sx1262]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install platformio
+      - name: Build ${{ matrix.env }}
+        run: pio run -d firmware -e ${{ matrix.env }}

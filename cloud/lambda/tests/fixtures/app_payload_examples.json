@@ -1,0 +1,250 @@
+{
+  "entity_values": [
+    "message",
+    "sosEvent",
+    "location",
+    "nodeStatus"
+  ],
+  "op_values": [
+    "create",
+    "update"
+  ],
+  "entity_op_combinations_sent": [
+    {
+      "entity": "message",
+      "op": "create"
+    },
+    {
+      "entity": "message",
+      "op": "update"
+    },
+    {
+      "entity": "sosEvent",
+      "op": "create"
+    },
+    {
+      "entity": "sosEvent",
+      "op": "update"
+    },
+    {
+      "entity": "location",
+      "op": "create"
+    },
+    {
+      "entity": "nodeStatus",
+      "op": "update"
+    }
+  ],
+  "examples": {
+    "outgoing_message": {
+      "v": 1,
+      "key": "message:9c6b6f04-0cc6-4e19-bf22-e116385db13d:create",
+      "entity": "message",
+      "op": "create",
+      "node_id": "ECO-1A2B3C",
+      "queued_at": "2026-12-13T12:38:13.324Z",
+      "sent_at": "2026-12-13T12:38:13.335Z",
+      "attempt": 1,
+      "data": {
+        "payload_version": 1,
+        "id": "9c6b6f04-0cc6-4e19-bf22-e116385db13d",
+        "sender": "ECO-1A2B3C",
+        "recipient": "ECO-4D5E6F",
+        "direction": "outgoing",
+        "status": "local",
+        "created_at": "2026-12-13T12:38:13.313055Z",
+        "received_at": null,
+        "body": "Reached the camp. All safe.",
+        "location": {
+          "lat": 6.927079,
+          "lon": 80.774221
+        }
+      }
+    },
+    "message_delivery_update": {
+      "v": 1,
+      "key": "message:9c6b6f04-0cc6-4e19-bf22-e116385db13d:update",
+      "entity": "message",
+      "op": "update",
+      "node_id": "ECO-1A2B3C",
+      "queued_at": "2026-12-13T12:38:13.355Z",
+      "sent_at": "2026-12-13T12:38:13.378Z",
+      "attempt": 1,
+      "data": {
+        "payload_version": 1,
+        "id": "9c6b6f04-0cc6-4e19-bf22-e116385db13d",
+        "sender": "ECO-1A2B3C",
+        "recipient": "ECO-4D5E6F",
+        "direction": "outgoing",
+        "status": "delivered",
+        "created_at": "2026-12-13T12:38:13.313055Z",
+        "received_at": null,
+        "body": "Reached the camp. All safe.",
+        "location": {
+          "lat": 6.927079,
+          "lon": 80.774221
+        }
+      }
+    },
+    "received_message": {
+      "v": 1,
+      "key": "message:7b1e4c92-5a0d-4f6e-9c3a-2d8f1b6e4a10:create",
+      "entity": "message",
+      "op": "create",
+      "node_id": "ECO-1A2B3C",
+      "queued_at": "2026-12-13T12:38:13.390Z",
+      "sent_at": "2026-12-13T12:38:13.405Z",
+      "attempt": 1,
+      "data": {
+        "payload_version": 1,
+        "id": "7b1e4c92-5a0d-4f6e-9c3a-2d8f1b6e4a10",
+        "sender": "ECO-4D5E6F",
+        "recipient": "ECO-1A2B3C",
+        "direction": "incoming",
+        "status": "delivered",
+        "created_at": "2026-12-13T12:38:13.380343Z",
+        "received_at": "2026-12-13T12:38:13.385771Z"
+      }
+    },
+    "own_sos_create": {
+      "v": 1,
+      "key": "sosEvent:a62ed041-0333-468b-85ca-d501290f3a16:create",
+      "entity": "sosEvent",
+      "op": "create",
+      "node_id": "ECO-1A2B3C",
+      "queued_at": "2026-12-13T12:38:13.409Z",
+      "sent_at": "2026-12-13T12:38:13.434Z",
+      "attempt": 1,
+      "data": {
+        "payload_version": 1,
+        "id": "a62ed041-0333-468b-85ca-d501290f3a16",
+        "source": "ECO-1A2B3C",
+        "status": "triggered",
+        "created_at": "2026-12-13T12:38:13.409254Z",
+        "received_at": null,
+        "location": {
+          "lat": 6.927079,
+          "lon": 80.774221,
+          "accuracy": 12.5
+        },
+        "note": "Ankle injury",
+        "simulated": false
+      }
+    },
+    "own_sos_update": {
+      "v": 1,
+      "key": "sosEvent:a62ed041-0333-468b-85ca-d501290f3a16:update",
+      "entity": "sosEvent",
+      "op": "update",
+      "node_id": "ECO-1A2B3C",
+      "queued_at": "2026-12-13T12:38:13.428Z",
+      "sent_at": "2026-12-13T12:38:13.446Z",
+      "attempt": 1,
+      "data": {
+        "payload_version": 1,
+        "id": "a62ed041-0333-468b-85ca-d501290f3a16",
+        "source": "ECO-1A2B3C",
+        "status": "resolved",
+        "created_at": "2026-12-13T12:38:13.409254Z",
+        "received_at": null,
+        "location": {
+          "lat": 6.927079,
+          "lon": 80.774221,
+          "accuracy": 12.5
+        },
+        "note": "Ankle injury",
+        "simulated": false
+      }
+    },
+    "remote_sos_valid_time": {
+      "v": 1,
+      "key": "sosEvent:c4a7f0d2-8e31-4b59-a6c4-9f20e5d17b83:create",
+      "entity": "sosEvent",
+      "op": "create",
+      "node_id": "ECO-1A2B3C",
+      "queued_at": "2026-12-13T12:38:13.450Z",
+      "sent_at": "2026-12-13T12:38:13.469Z",
+      "attempt": 1,
+      "data": {
+        "payload_version": 1,
+        "id": "c4a7f0d2-8e31-4b59-a6c4-9f20e5d17b83",
+        "source": "ECO-4D5E6F",
+        "status": "propagated",
+        "created_at": "2026-12-13T12:38:13.448224Z",
+        "received_at": "2026-12-13T12:38:13.450963Z",
+        "location": {
+          "lat": 6.931,
+          "lon": 80.781,
+          "accuracy": 20.0
+        },
+        "note": "Lost the trail",
+        "simulated": false
+      }
+    },
+    "remote_sos_null_created_at": {
+      "v": 1,
+      "key": "sosEvent:e9b35a61-0c74-4d8a-b2f5-6a1c8e4d9037:create",
+      "entity": "sosEvent",
+      "op": "create",
+      "node_id": "ECO-1A2B3C",
+      "queued_at": "2026-12-13T12:38:13.475Z",
+      "sent_at": "2026-12-13T12:38:13.493Z",
+      "attempt": 1,
+      "data": {
+        "payload_version": 1,
+        "id": "e9b35a61-0c74-4d8a-b2f5-6a1c8e4d9037",
+        "source": "ECO-4D5E6F",
+        "status": "propagated",
+        "created_at": null,
+        "received_at": "2026-12-13T12:38:13.475344Z",
+        "location": {
+          "lat": 6.932,
+          "lon": 80.782,
+          "accuracy": null
+        },
+        "simulated": false
+      }
+    },
+    "saved_location": {
+      "v": 1,
+      "key": "location:1c14041a-d70a-427a-94de-e9a83b4ac52d:create",
+      "entity": "location",
+      "op": "create",
+      "node_id": "ECO-1A2B3C",
+      "queued_at": "2026-12-13T12:38:13.298Z",
+      "sent_at": "2026-12-13T12:38:13.505Z",
+      "attempt": 1,
+      "data": {
+        "payload_version": 1,
+        "id": "1c14041a-d70a-427a-94de-e9a83b4ac52d",
+        "lat": 6.927079,
+        "lon": 80.774221,
+        "accuracy": 12.5,
+        "altitude": 1043.2,
+        "recorded_at": "2026-12-13T12:38:13.298094Z"
+      }
+    },
+    "node_status": {
+      "v": 1,
+      "key": "nodeStatus:ECO-4D5E6F:update",
+      "entity": "nodeStatus",
+      "op": "update",
+      "node_id": "ECO-1A2B3C",
+      "queued_at": "2026-12-13T12:38:13.200Z",
+      "sent_at": "2026-12-13T12:38:13.512Z",
+      "attempt": 1,
+      "data": {
+        "payload_version": 1,
+        "node_id": "ECO-4D5E6F",
+        "name": "EcoLink 4D5E6F",
+        "role": "traveller",
+        "status": "online",
+        "battery": 64,
+        "rssi": -92,
+        "last_seen_at": "2026-12-13T12:38:13.506739Z",
+        "reported_at": "2026-12-13T12:38:13.508916Z",
+        "simulated": false
+      }
+    }
+  }
+}

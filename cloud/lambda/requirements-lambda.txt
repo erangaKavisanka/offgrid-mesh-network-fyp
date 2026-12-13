@@ -1,0 +1,2 @@
+pydantic>=2.7,<3
+pymysql[rsa]>=1.1,<2

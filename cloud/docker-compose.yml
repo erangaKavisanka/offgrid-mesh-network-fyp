@@ -1,0 +1,71 @@
+# EcoLink cloud data stack: MySQL + Grafana.
+#   On the AWS host:  docker compose up -d            (uploads arrive through IoT Core + Lambda)
+#   Locally, no AWS:  docker compose --profile local up -d --build
+#                     (adds a Mosquitto broker and a local runner that does the Lambdas' job)
+# Copy .env.example to .env and set every password first.
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set in .env}
+      MYSQL_DATABASE: ecolink
+      INGEST_DB_PASSWORD: ${INGEST_DB_PASSWORD:?set in .env}
+      GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD:?set in .env}
+    volumes:
+      - ${ECOLINK_MYSQL_DATA:-mysql-data}:/var/lib/mysql
+      - ./mysql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./docker/mysql-users.sh:/docker-entrypoint-initdb.d/02_users.sh:ro
+    ports:
+      # 127.0.0.1 locally. The AWS host sets 0.0.0.0 so the ingest Lambda can connect;
+      # its security group admits only the Lambda.
+      - "${ECOLINK_MYSQL_BIND:-127.0.0.1}:3306:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:11.6.0
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set in .env}
+      GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD}
+    volumes:
+      - ${ECOLINK_GRAFANA_DATA:-grafana-data}:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    profiles: ["local"]
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports:
+      - "127.0.0.1:1883:1883"
+
+  local-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.local-runner
+    profiles: ["local"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      ECOLINK_DB_HOST: mysql
+      ECOLINK_DB_USER: ingest
+      ECOLINK_DB_PASSWORD: ${INGEST_DB_PASSWORD}
+      ECOLINK_MQTT_HOST: mosquitto
+      ECOLINK_MQTT_PORT: "1883"
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+  grafana-data:
