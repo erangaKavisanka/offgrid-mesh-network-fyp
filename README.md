@@ -4,14 +4,7 @@
   <img src="docs/architecture/highlevel.png" width="100%">
 </p>
 
-Final-year research project, Faculty of Computing, University of Sri Jayewardenepura:
-**"A Hybrid RF-Based Off-Grid Communication Network with Opportunistic Cloud Synchronization for
-Real-Time Traveller Safety and Emergency Response."**
 
-Travellers each carry a phone running the **EcoLink** app, plugged by USB-OTG into an ESP32-C3 +
-LoRa node. Nodes relay text messages and SOS alerts without mobile coverage. Whenever any phone
-gets Internet access, it uploads what it holds — its own messages and SOS events, and SOS alerts
-heard from others — to AWS IoT Core; AWS Lambda stores them in MySQL and Grafana shows them.
 
 ## Status (13 December 2026)
 
